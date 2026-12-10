@@ -1,0 +1,4 @@
+Pillow>=10,<13
+pyserial>=3.5,<4
+numpy>=1.24,<3
+pystray>=0.19.5,<1
