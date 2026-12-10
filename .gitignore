@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PixelCatStatus
+settings.json
+.pixelcat-edit-*/
+.settings.json_*.tmp
+!PixelCatStatus.spec
