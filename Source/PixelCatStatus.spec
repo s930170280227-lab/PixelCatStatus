@@ -39,8 +39,9 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
+    a.binaries,
+    a.datas,
     [],
-    exclude_binaries=True,
     name='PixelCatStatus',
     debug=False,
     bootloader_ignore_signals=False,
@@ -54,19 +55,10 @@ exe = EXE(
     entitlements_file=None,
     icon=['PixelCatStatus.ico'],
 )
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.datas,
-    strip=False,
-    upx=False,
-    upx_exclude=[],
-    name='PixelCatStatus',
-)
-
 # Keep images editable beside the executable, with no duplicate bundled copy.
-external_images = Path(DISTPATH) / 'PixelCatStatus' / 'status_images'
+external_images = Path(DISTPATH) / 'status_images'
 external_images.mkdir(parents=True, exist_ok=True)
 for source in (project_dir / 'status_images').iterdir():
     if source.is_file() and source.suffix.lower() in ('.png', '.jpg', '.jpeg', '.gif'):
-        shutil.copy2(source, external_images / source.name)
+        if not (external_images / source.name).exists():
+            shutil.copy2(source, external_images / source.name)

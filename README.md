@@ -40,11 +40,11 @@ The current application interface is in Traditional Chinese.
 
 #### Run the packaged application
 
-If a packaged release is available, download its ZIP from the repository's Releases section and extract it to a writable directory. Connect the USB screen and run `PixelCatStatus.exe`. Keep the entire extracted folder, including `_internal/` and `status_images/`, together.
+Select **Code → Download ZIP** on GitHub and extract the ZIP to a writable folder. Connect the USB screen and run `Windows/PixelCatStatus.exe`. Python is not required. For a portable copy, keep the EXE and the adjacent `status_images/` folder together. Copy `settings.json` too if you want to keep your preferences.
 
 #### Run from source
 
-Download or clone this repository. Open a terminal in the project directory, then run:
+Download or clone this repository. Open a terminal in the `Source/` folder and run the following commands.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -64,7 +64,7 @@ The included `run_python.bat` uses the `catstatus` Conda environment.
 
 #### Build a Windows executable
 
-From the activated Python environment, run:
+In the `Source/` folder, activate your Python environment and run the following commands.
 
 ```powershell
 python -m pip install -r requirements.txt "pyinstaller>=6,<7"
@@ -73,7 +73,7 @@ python -m PyInstaller --noconfirm --clean PixelCatStatus.spec
 
 Alternatively, run `build_exe.bat` with the `catstatus` Conda environment available.
 
-The executable is generated at `dist/PixelCatStatus/PixelCatStatus.exe`. Keep its accompanying folders together. Before rebuilding, move the previous output folder to a safe location to avoid overwriting personal settings and images.
+The build creates `Source/dist/PixelCatStatus.exe` and its adjacent `status_images/` folder. Back up any existing output before rebuilding. To publish an update, copy the rebuilt EXE to `Windows/PixelCatStatus.exe` and check that both folders contain the intended sample images.
 
 ### Usage
 
@@ -119,11 +119,11 @@ PixelCatStatus 是一款輕量化桌面狀態管理工具，適用於個人工�
 
 #### 使用執行檔
 
-若已發布打包版本，可由 GitHub Releases 下載 ZIP，解壓縮至具有寫入權限的資料夾。連接 USB 副螢幕後，開啟 `PixelCatStatus.exe` 即可。請保留完整資料夾，不要單獨移動 EXE 或刪除 `_internal/`、`status_images/`。
+在 GitHub 選擇 **Code → Download ZIP**，解壓縮到可寫入的資料夾。接上 USB 副螢幕後，開啟「Windows」資料夾，雙擊 `PixelCatStatus.exe` 即可使用，無須安裝 Python。若只想保留執行版，將 EXE 和同層的 `status_images/` 一起複製即可。若要保留既有設定，也請複製 `settings.json`。
 
 #### 使用 Python 執行
 
-下載或 Clone 本專案，在專案根目錄開啟終端機：
+下載或複製本專案後，在「Source」資料夾開啟終端機，執行下列指令。
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -143,7 +143,7 @@ python app.py
 
 #### 自行打包 EXE
 
-在已啟用的 Python 環境中執行：
+在「Source」資料夾開啟終端機，啟用 Python 環境後執行下列指令。
 
 ```powershell
 python -m pip install -r requirements.txt "pyinstaller>=6,<7"
@@ -152,7 +152,7 @@ python -m PyInstaller --noconfirm --clean PixelCatStatus.spec
 
 若已建立 `catstatus` Conda 環境，也可以直接執行 `build_exe.bat`。
 
-打包後的執行檔位於 `dist/PixelCatStatus/PixelCatStatus.exe`，請保留完整輸出資料夾。再次打包前，先移走先前的輸出資料夾，以免覆蓋個人設定與圖片。
+打包後，`Source/dist/` 會包含 `PixelCatStatus.exe` 和 `status_images/`。重新打包前請先備份舊的輸出資料夾。發布新版時，請用新建的 EXE 更新 `Windows/PixelCatStatus.exe`，並確認兩份圖片資料夾都只含預計公開的範例圖。
 
 ### 使用方式
 
@@ -174,19 +174,23 @@ python -m PyInstaller --noconfirm --clean PixelCatStatus.spec
 
 ```text
 PixelCatStatus/
-├── app.py                  # Main application / 主程式
-├── config_store.py         # Settings and image management / 設定與圖片管理
-├── status_manager.py       # Status editor / 狀態編輯介面
-├── image_processor.py      # Image and GIF processing / 圖片與動畫處理
-├── dirty_rects.py          # Partial screen updates / 局部更新
-├── win_utils.py            # Windows integration / Windows 系統功能
-├── library/                # USB display driver / USB 螢幕驅動
-├── status_images/          # Status images / 狀態圖片
-├── PixelCatStatus.ico
-├── PixelCatStatus.spec
-├── requirements.txt
-├── run_python.bat
-├── build_exe.bat
+├── Windows/
+│   ├── PixelCatStatus.exe
+│   └── status_images/
+├── Source/
+│   ├── app.py                  # Main application / 主程式
+│   ├── config_store.py         # Settings and image management / 設定與圖片管理
+│   ├── status_manager.py       # Status editor / 狀態編輯介面
+│   ├── image_processor.py      # Image and GIF processing / 圖片與動畫處理
+│   ├── dirty_rects.py          # Partial screen updates / 局部更新
+│   ├── win_utils.py            # Windows integration / Windows 系統功能
+│   ├── library/                # USB display driver / USB 螢幕驅動
+│   ├── status_images/          # Status images / 狀態圖片
+│   ├── PixelCatStatus.ico
+│   ├── PixelCatStatus.spec
+│   ├── requirements.txt
+│   ├── run_python.bat
+│   └── build_exe.bat
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -200,9 +204,9 @@ PixelCatStatus 採用 GNU General Public License v3.0 或更新版本（GPL-3.0-
 
 ## Acknowledgments / 致謝
 
-This project incorporates USB display communication code from [turing-smart-screen-python](https://github.com/mathoudebine/turing-smart-screen-python/) by Matthieu Houdebine (mathoudebine), licensed under GPL-3.0-or-later. Original copyright and license notices are retained in `library/`; see [library/LICENSE](library/LICENSE).
+This project incorporates USB display communication code from [turing-smart-screen-python](https://github.com/mathoudebine/turing-smart-screen-python/) by Matthieu Houdebine (mathoudebine), licensed under GPL-3.0-or-later. Original copyright and license notices are retained in `Source/library/`; see [library/LICENSE](Source/library/LICENSE).
 
-本專案使用 Matthieu Houdebine（mathoudebine）開發的 [turing-smart-screen-python](https://github.com/mathoudebine/turing-smart-screen-python/) USB 螢幕通訊程式碼，其授權為 GPL-3.0-or-later。原始著作權及授權聲明保留於 `library/`，請參閱 [library/LICENSE](library/LICENSE)。
+本專案使用 Matthieu Houdebine（mathoudebine）開發的 [turing-smart-screen-python](https://github.com/mathoudebine/turing-smart-screen-python/) USB 螢幕通訊程式碼，其授權為 GPL-3.0-or-later。原始著作權及授權聲明保留於 `Source/library/`，請參閱 [library/LICENSE](Source/library/LICENSE)。
 
 ## Feedback / 問題回報
 

@@ -11,7 +11,8 @@ if not exist "library\" (
     pause
     exit /b 1
 )
-if exist "dist\PixelCatStatus\" goto backup_required
+if exist "dist\settings.json" goto backup_required
+if exist "dist\status_images\" goto backup_required
 if exist "%USERPROFILE%\anaconda3\Scripts\activate.bat" (
     call "%USERPROFILE%\anaconda3\Scripts\activate.bat" catstatus
 ) else (
@@ -27,13 +28,13 @@ if errorlevel 1 (echo Dependency install failed & pause & exit /b 1)
 python -m PyInstaller --noconfirm --clean PixelCatStatus.spec
 if errorlevel 1 (echo EXE build failed & pause & exit /b 1)
 echo.
-echo Build complete. Run: dist\PixelCatStatus\PixelCatStatus.exe
-echo IMPORTANT: Keep the full dist\PixelCatStatus folder together.
+echo Build complete. Run: dist\PixelCatStatus.exe
+echo IMPORTANT: Keep the EXE and status_images folder together.
 pause
 
 goto :eof
 :backup_required
 echo ERROR: The existing dist folder may contain personal settings or images.
-echo Move dist\PixelCatStatus to a safe backup location before rebuilding.
+echo Move the previous EXE, settings.json and status_images to a safe backup location before rebuilding.
 pause
 exit /b 1

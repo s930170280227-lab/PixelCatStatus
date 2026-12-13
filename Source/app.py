@@ -745,4 +745,11 @@ def main():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--check-images']:
+        # Validate portable assets without starting the GUI or connecting to USB.
+        try:
+            ConfigStore()._config_from_images()
+        except (OSError, ValueError):
+            sys.exit(1)
+        sys.exit(0)
     main()

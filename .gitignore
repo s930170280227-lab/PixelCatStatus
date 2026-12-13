@@ -227,3 +227,5 @@ settings.json
 .pixelcat-edit-*/
 .settings.json_*.tmp
 !PixelCatStatus.spec
+.settings*.tmp
+!/Windows/PixelCatStatus.exe
