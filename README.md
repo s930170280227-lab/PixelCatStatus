@@ -213,3 +213,11 @@ This project incorporates USB display communication code from [turing-smart-scre
 Bug reports and feature suggestions are welcome through GitHub Issues. Please include your Windows version, USB screen model, and steps to reproduce the problem.
 
 歡迎透過 GitHub Issues 回報問題或提出功能建議，並附上 Windows 版本、副螢幕型號及問題重現步驟。
+
+## Support / 支持開發
+
+If PixelCatStatus makes your day a little easier, you can [buy me a coffee on Ko-fi](https://ko-fi.com/cyu194). Thanks for helping me keep the project going!
+
+如果 PixelCatStatus 讓你的日常更方便，歡迎到 [Ko-fi 請我喝杯咖啡](https://ko-fi.com/cyu194)。謝謝你支持我繼續維護這個專案！
+
+[![Buy me a coffee on Ko-fi / 請我喝杯咖啡](https://img.shields.io/badge/Ko--fi-Buy_me_a_coffee-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/cyu194)
