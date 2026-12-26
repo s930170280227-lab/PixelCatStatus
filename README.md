@@ -7,6 +7,10 @@ A lightweight, portable Windows desktop application for displaying your personal
 > Prefer to start in the background? [PixelCatStatusTray](https://github.com/s930170280227-lab/PixelCatStatusTray) shows your status on hover and opens a compact panel on right-click.
 >
 > 想讓程式啟動時只顯示系統匣圖示？試試 [PixelCatStatusTray 系統匣版](https://github.com/s930170280227-lab/PixelCatStatusTray)。滑鼠移到圖示上就能查看狀態，按右鍵即可開啟切換面板。
+>
+> [PixelCatRust](https://github.com/s930170280227-lab/PixelCatRust) is the Rust tray edition with five built-in themes and image or text buttons.
+>
+> 另有 [PixelCatRust 系統匣版](https://github.com/s930170280227-lab/PixelCatRust)，以 Rust 開發，內建五款造型，支援圖片與文字按鈕。
 
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
