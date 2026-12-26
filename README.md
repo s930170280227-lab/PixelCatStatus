@@ -1,12 +1,14 @@
 # PixelCatStatus
 
+**Python 視窗版 · Python window edition**
+
 A lightweight, portable Windows desktop application for displaying your personal status on a 3.5-inch USB secondary screen.
 
 輕量化、可攜式 Windows 桌面狀態管理工具，透過 3.5 吋 USB 副螢幕顯示目前的工作與生活狀態。
 
-> Prefer to start in the background? [PixelCatStatusTray](https://github.com/s930170280227-lab/PixelCatStatusTray) offers Python and Rust editions, shows your status on hover and opens a compact panel on right-click.
->
-> 想讓程式啟動時只顯示系統匣圖示？試試 [PixelCatStatusTray 系統匣版](https://github.com/s930170280227-lab/PixelCatStatusTray)，提供 Python 和 Rust 兩種版本。滑鼠移到圖示上就能查看狀態，按右鍵即可開啟切換面板。
+啟動後直接顯示主視窗。若想常駐系統匣，可下載 [Python 系統匣版或 Rust 系統匣版](https://github.com/s930170280227-lab/PixelCatStatusTray)。
+
+This edition opens the main window at startup. For a tray-only app, choose the [Python or Rust tray edition](https://github.com/s930170280227-lab/PixelCatStatusTray).
 
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
