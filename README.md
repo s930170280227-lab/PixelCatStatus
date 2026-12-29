@@ -105,13 +105,13 @@ PixelCatStatus 是一款輕量化桌面狀態管理工具，適用於個人工�
 
 ### 主要功能
 
-- 一鍵切換狀態，並即時同步至 USB 副螢幕。
+- 按一下即可切換狀態，USB 副螢幕也會即時更新。
 - 內建九張像素風貓咪狀態圖片。
 - 支援新增、刪除、重新命名及排序狀態，自訂顯示文字。
 - 支援 PNG、JPG/JPEG 及動態 GIF，可直接由 Windows 檔案總管拖曳匯入。
 - 即時圖片預覽及自動等比例縮放。
-- 每個狀態綁定一張獨立圖片，並以狀態名稱命名。
-- 系統匣快捷操作及選擇性開機自動啟動（限打包後的 EXE）。
+- 每個狀態各有一張圖片，檔名與狀態名稱相同。
+- 可從系統匣快速切換狀態，也可設定開機時自動啟動（限執行檔版本）。
 - 局部畫面更新，降低 USB 資料傳輸量。
 - 可攜式設計，設定及圖片皆儲存於程式所在目錄。
 
@@ -125,7 +125,7 @@ PixelCatStatus 是一款輕量化桌面狀態管理工具，適用於個人工�
 
 #### 使用執行檔
 
-在 GitHub 選擇 **Code → Download ZIP**，解壓縮到可寫入的資料夾。接上 USB 副螢幕後，開啟「Windows」資料夾，雙擊 `PixelCatStatus.exe` 即可使用，無須安裝 Python。若只想保留執行版，將 EXE 和同層的 `status_images/` 一起複製即可。若要保留既有設定，也請複製 `settings.json`。
+在 GitHub 選擇 **Code → Download ZIP**，解壓縮到可寫入的資料夾。接上 USB 副螢幕後，開啟「Windows」資料夾，按兩下 `PixelCatStatus.exe` 即可使用，無須安裝 Python。若只想保留執行版，將 EXE 和同層的 `status_images/` 一起複製即可。若要保留既有設定，也請複製 `settings.json`。
 
 #### 使用 Python 執行
 
@@ -147,7 +147,7 @@ python app.py
 
 也可在已有 `catstatus` Conda 環境的情況下執行 `run_python.bat`。
 
-#### 自行打包 EXE
+#### 自行建置執行檔
 
 在「Source」資料夾開啟終端機，啟用 Python 環境後執行下列指令。
 
@@ -158,7 +158,7 @@ python -m PyInstaller --noconfirm --clean PixelCatStatus.spec
 
 若已建立 `catstatus` Conda 環境，也可以直接執行 `build_exe.bat`。
 
-打包後，`Source/dist/` 會包含 `PixelCatStatus.exe` 和 `status_images/`。重新打包前請先備份舊的輸出資料夾。發布新版時，請用新建的 EXE 更新 `Windows/PixelCatStatus.exe`，並確認兩份圖片資料夾都只含預計公開的範例圖。
+建置完成後，`Source/dist/` 會包含 `PixelCatStatus.exe` 和 `status_images/`。重新建置前請先備份舊的輸出資料夾。發布新版時，請用剛建置的執行檔更新 `Windows/PixelCatStatus.exe`，並確認兩份圖片資料夾都只含預計公開的範例圖。
 
 ### 使用方式
 
@@ -172,9 +172,9 @@ python -m PyInstaller --noconfirm --clean PixelCatStatus.spec
 
 ### 資料儲存
 
-首次啟動會自動建立 `settings.json`。狀態設定及圖片皆保存在程式同層，因此程式所在目錄須具有寫入權限。USB 驅動的診斷日誌則儲存於 `%APPDATA%/PixelCatStatus/logs/`。
+首次啟動會自動建立 `settings.json`。狀態設定和圖片都會儲存在程式所在的資料夾，因此你需要有該資料夾的寫入權限。USB 驅動程式的診斷記錄檔則儲存於 `%APPDATA%/PixelCatStatus/logs/`。
 
-打包或分享前，請確認 `status_images/` 內沒有私人照片，並避免上傳個人使用的 `settings.json`。打包會直接複製當前的狀態圖片。
+建置或分享程式前，請確認 `status_images/` 內沒有私人照片，並避免上傳個人使用的 `settings.json`。建置時會直接複製目前使用的狀態圖片。
 
 ## Project Structure / 專案結構
 
@@ -190,7 +190,7 @@ PixelCatStatus/
 │   ├── image_processor.py      # Image and GIF processing / 圖片與動畫處理
 │   ├── dirty_rects.py          # Partial screen updates / 局部更新
 │   ├── win_utils.py            # Windows integration / Windows 系統功能
-│   ├── library/                # USB display driver / USB 螢幕驅動
+│   ├── library/                # USB display driver / USB 螢幕驅動程式
 │   ├── status_images/          # Status images / 狀態圖片
 │   ├── PixelCatStatus.ico
 │   ├── PixelCatStatus.spec
